@@ -29,9 +29,36 @@
             const supabaseUrl = "https://jzxonezzyjgkrckuqfhk.supabase.co/rest/v1/";
             const supabaseKey = "sb_publishable_L5mfFJge9Jy27_FgQJPMAA_MNjfMy5W";
             const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-            const form = document.querySelector("form");
-            const usernameInput = document.querySelector("#username");
-            const passwordInput = document.querySelector("#password");
+            const form = document.getElementById("form");
+            
+            form.addEventListener("submit", async (event) => {
+                event.preventDefault();
+                const username = document.getElementById("username").value;
+                const password = document.getElementById("password").value;
+
+                try {
+                    const { data, error } = await supabaseClient
+                        .from("users")
+                        .select("*")
+                        .eq("username", username)
+                        .eq("password", password);
+
+                    if (error) {
+                        throw error;
+                    }
+
+                    if (data.length > 0) {
+                        alert("Login successful!");
+                    } else {
+                        alert("Invalid username or password.");
+                    }
+                } catch (error) {
+                    console.error(error);
+                    alert("An error occurred while logging in.");
+                }
+            });
+
+
             
         </script>
     </body>
