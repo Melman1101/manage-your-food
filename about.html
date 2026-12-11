@@ -28,7 +28,7 @@
         <script>
             const supabaseUrl = "https://jzxonezzyjgkrckuqfhk.supabase.co/rest/v1/";
             const supabaseKey = "sb_publishable_L5mfFJge9Jy27_FgQJPMAA_MNjfMy5W";
-            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+            const supabaseClient = createClient(supabaseUrl, supabaseKey);
             const form = document.getElementById("form");
             
             form.addEventListener("submit", async (event) => {
