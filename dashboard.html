@@ -32,6 +32,9 @@
                 const { data: { session } } = await supabaseClient.auth.getSession();
                 if (!session) {
                     window.location.href = "index.html";
+                } else {
+                    const user = session.user;
+                    welcomeMessage.textContent = "Welcome, ${user.email}";
                 }
             }
             checkAuth();
@@ -48,7 +51,6 @@
                     console.error("Error logging out:", error.message);
                 }
             });
-            welcomeMessage.textContent = "Welcome to your dashboard, " + supabaseClient.auth.user()?.email + "!";
         </script>
 
     </body>
