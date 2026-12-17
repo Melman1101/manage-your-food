@@ -3,13 +3,13 @@
    <head>
       <meta charset="UTF-8">
 	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>Sugar Tracking login</title>
-      <script src="script.js"></script>
+      <title>Dashboard</title>
+      <script src="supabase.js"></script>
       <link rel="stylesheet" href="styleMain.css">
       <link rel="icon" href="">
         <header>
             <h1>Dashboard</h1>
-
+            <button id="logoutButton">Logout</button>
         </header>
     </head>
     <body>
@@ -20,5 +20,33 @@
             <section class="features">
                 <img src="images\background.jpg">
             </section>
+        </main>
+        <script>
+            const supabaseUrl = "https://jzxonezzyjgkrckuqfhk.supabase.co";
+            const supabaseKey = "sb_publishable_L5mfFJge9Jy27_FgQJPMAA_MNjfMy5W";
+            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
+            const logoutButton = document.getElementById("logoutButton");
+
+            async function checkAuth() {
+                const { data: { session } } = await supabaseClient.auth.getSession();
+                if (!session) {
+                    window.location.href = "index.html";
+                }
+            }
+            checkAuth();
+            logoutButton.addEventListener("click", async () => {
+                try {
+                    const { error } = await supabaseClient.auth.signOut();
+                    if (error) {
+                        throw error;
+                    } else {
+                        window.location.href = "index.html";
+                        alert("Logout successful!");
+                    }
+                } catch (error) {
+                    console.error("Error logging out:", error.message);
+                }
+            });
+        </script>
 
     </body>
