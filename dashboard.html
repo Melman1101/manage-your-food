@@ -15,7 +15,7 @@
     <body>
         <main class="insideHome">
             <aside class="hero">
-                <p id="welcome"></p>
+                <h2 id="welcome">Hello,</h2>
             </aside>
             <section class="features">
                 <img src="images\background.jpg">
@@ -34,7 +34,7 @@
                     window.location.href = "index.html";
                 } else {
                     const user = session.user;
-                    welcomeMessage.textContent = "Welcome, ${user.email}";
+                    welcomeMessage.textContent = "Welcome," + session.user.email + "!";
                 }
             }
             checkAuth();
