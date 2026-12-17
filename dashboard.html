@@ -15,7 +15,7 @@
     <body>
         <main class="insideHome">
             <aside class="hero">
-                <h2>Welcome</h2>
+                <h2 id="welcome"></h2>
             </aside>
             <section class="features">
                 <img src="images\background.jpg">
@@ -26,6 +26,7 @@
             const supabaseKey = "sb_publishable_L5mfFJge9Jy27_FgQJPMAA_MNjfMy5W";
             const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             const logoutButton = document.getElementById("logoutButton");
+            const welcomeMessage = document.getElementById("welcome");
 
             async function checkAuth() {
                 const { data: { session } } = await supabaseClient.auth.getSession();
@@ -47,6 +48,7 @@
                     console.error("Error logging out:", error.message);
                 }
             });
+            welcomeMessage.textContent = "Welcome to your dashboard, " + supabaseClient.auth.user()?.email + "!";
         </script>
 
     </body>
