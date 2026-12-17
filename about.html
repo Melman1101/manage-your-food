@@ -6,7 +6,6 @@
       <title>Sugar Tracking login</title>
       <link rel="stylesheet" href="styleMain.css">
       <link rel="icon" href="">
-      <script src="supabase.js"></script>
         <header>
             <h1>Track your sugar levels</h1>
             <nav>
@@ -18,46 +17,5 @@
         </header>
     </head>
     <body>
-        <form id="form">
-            <label for="username">Email:</label>
-            <input type="email" id="username" name="username" required>
-            <label for="password">Password:</label>
-            <input type="password" id="password" name="password" required>
-            <button type="submit">Login</button>
-        </form>
-        <script>
-            const supabaseUrl = "https://jzxonezzyjgkrckuqfhk.supabase.co";
-            const supabaseKey = "sb_publishable_L5mfFJge9Jy27_FgQJPMAA_MNjfMy5W";
-            const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
-            const form = document.getElementById("form");
-            
-            form.addEventListener("submit", async (event) => {
-                event.preventDefault();
-                const username = document.getElementById("username").value;
-                const password = document.getElementById("password").value;
-
-                try {
-                    const { data, error } = await supabaseClient.auth.signInWithPassword({
-                        email: username,
-                        password: password,
-                    });
-
-                    if (error) {
-                        throw error;
-                    }
-
-                    if (data.length > 0) {
-                        alert("Login successful!");
-                    } else {
-                        alert("Lol try again.");
-                    }
-                } catch (error) {
-                    console.error(error);
-                    alert("An error occurred while logging in.");
-                }
-            });
-
-
-            
-        </script>
+     
     </body>
