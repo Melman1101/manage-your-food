@@ -5,14 +5,15 @@
 	  <meta name="viewport" content="width=device-width, initial-scale=1.0">
       <title>Dashboard</title>
       <script src="supabase.js"></script>
+      <script src="chart.js"></script>
       <link rel="stylesheet" href="styleMain.css">
       <link rel="icon" href="">
+    </head>
+    <body>
         <header>
             <h1>Dashboard</h1>
             <button id="logoutButton">Logout</button>
         </header>
-    </head>
-    <body>
         <main class="insideHome">
             <aside class="hero">
                 <h2 id="welcome">Hello,</h2>
@@ -21,7 +22,9 @@
                 <button id="addData">Add Data</button>
             </aside>
             <section class="features">
-                <canvas id="graph" width="400" height="400"></canvas>
+                <div id="chartContainer">
+                <canvas id="graph" width="400px" height="400px"></canvas>
+                </div>
                 <img src="images\background.jpg" alt="Background Image">
             </section>
         </main>
@@ -61,13 +64,13 @@
                 }
             });
 
-            new Chart(ctx, {
+            const chart = new Chart(ctx, {
                 type: "line",
                 data: {
-                    labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6"],
+                    labels: ["Day 1", "Day 2", "Day 3"],
                     datasets: [{
-                        label: "Progress",
-                        data: [10, 20, 15, 25, 30, 35],
+                        label: "Sugar Levels",
+                        data: [10, 20, 15],
                     borderColor: "rgba(75, 192, 192, 1)",
                     backgroundColor: "rgba(75, 192, 192, 0.2)",
                     borderWidth: 3,
@@ -78,6 +81,48 @@
                     pointBackgroundColor: "rgba(75, 192, 192, 1)",
                 }]
             },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            display: true,
+                            position: "top",
+                        },
+                        title: {
+                            display: true,
+                            text: "Sugar Levels Over Time",
+                        },
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: "Days",
+                            },
+                        },
+                        y: {
+                            title: {
+                                display: true,
+                                text: "Value",
+                            },
+                            beginAtZero: true,
+                        },
+                    },
+                },
+            });
+            addDataButton.addEventListener("click", () => {
+                const newLabel = labelInput.value.trim();
+                const newValue = Number(valueInput.value);
+                if (newLabel && !isNaN(newValue)) {
+                    chart.data.labels.push(newLabel);
+                    chart.data.datasets[0].data.push(newValue);
+                    chart.update();
+                    labelInput.value = "";
+                    valueInput.value = "";
+                } else {
+                    alert("Please enter a valid label and value.");
+                }
+            });
         </script>
 
     </body>
