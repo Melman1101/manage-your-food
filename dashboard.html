@@ -16,9 +16,13 @@
         <main class="insideHome">
             <aside class="hero">
                 <h2 id="welcome">Hello,</h2>
+                <input type="text" id="label" placeholder="Label">
+                <input type="number" id="value" placeholder="Value">
+                <button id="addData">Add Data</button>
             </aside>
             <section class="features">
-                <img src="images\background.jpg">
+                <canvas id="graph" width="400" height="400"></canvas>
+                <img src="images\background.jpg" alt="Background Image">
             </section>
         </main>
         <script>
@@ -27,6 +31,11 @@
             const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             const logoutButton = document.getElementById("logoutButton");
             const welcomeMessage = document.getElementById("welcome");
+            const labelInput = document.getElementById("label");
+            const valueInput = document.getElementById("value");
+            const addDataButton = document.getElementById("addData");
+            const graph = document.getElementById("graph");
+            const ctx = graph.getContext("2d");
 
             async function checkAuth() {
                 const { data: { session } } = await supabaseClient.auth.getSession();
@@ -51,6 +60,25 @@
                     console.error("Error logging out:", error.message);
                 }
             });
+
+            new Chart(ctx, {
+                type: "line",
+                data: {
+                    labels: ["Day 1", "Day 2", "Day 3", "Day 4", "Day 5", "Day 6"],
+                    datasets: [{
+                        label: "Progress",
+                        data: [10, 20, 15, 25, 30, 35],
+                    borderColor: "rgba(75, 192, 192, 1)",
+                    backgroundColor: "rgba(75, 192, 192, 0.2)",
+                    borderWidth: 3,
+                    tension: 0.1,
+                    fill: true,
+                    pointRadius: 5,
+                    pointHoverRadius: 7,
+                    pointBackgroundColor: "rgba(75, 192, 192, 1)",
+                }]
+            },
         </script>
 
     </body>
+</html>
