@@ -13,20 +13,28 @@
         <header>
             <h1>Dashboard</h1>
             <button id="logoutButton">Logout</button>
+            <nav>
+                <ul class="navLink">
+                    <li><a href="profile.html">Profile</a></li>
+                </ul>
+            </nav>
         </header>
         <main class="insideHome">
-            <aside class="hero">
+            <aside class="hero" id="paper">
                 <h2 id="welcome">Hello,</h2>
-                <input type="text" id="label" placeholder="Label">
+                <input type="date" id="date" placeholder="Date">
                 <input type="number" id="value" placeholder="Value">
+                <input type="text" id="notes" placeholder="notes">
                 <button id="addData">Add Data</button>
             </aside>
-            <section class="features">
+            <section class="features" id="paper">
                 <div id="chartContainer">
-                <canvas id="graph" width="400px" height="400px"></canvas>
+                <canvas id="graph" width="600px" height="500px"></canvas>
                 </div>
-                <img src="images\background.jpg" alt="Background Image">
             </section>
+            <div>
+                <img src="images\background.jpg" alt="Background Image">
+            </div>
         </main>
         <script>
             const supabaseUrl = "https://jzxonezzyjgkrckuqfhk.supabase.co";
@@ -34,11 +42,14 @@
             const supabaseClient = supabase.createClient(supabaseUrl, supabaseKey);
             const logoutButton = document.getElementById("logoutButton");
             const welcomeMessage = document.getElementById("welcome");
-            const labelInput = document.getElementById("label");
+            const notesInput = document.getElementById("notes");
             const valueInput = document.getElementById("value");
             const addDataButton = document.getElementById("addData");
             const graph = document.getElementById("graph");
             const ctx = graph.getContext("2d");
+            const date = document.getElementById("date");
+
+            let chartData = [];
 
             async function checkAuth() {
                 const { data: { session } } = await supabaseClient.auth.getSession();
@@ -64,13 +75,20 @@
                 }
             });
 
+            function formatDate(date) {
+                const d = new Date(date);
+                const year = d.getFullYear();
+                const month = String(d.getMonth() + 1).padStart(2, "0");
+                const day = String(d.getDate()).padStart(2, "0");
+                return `${year}-${month}-${day}`;
+            }
             const chart = new Chart(ctx, {
                 type: "line",
                 data: {
-                    labels: [""],
+                    labels: ["Day 0"],
                     datasets: [{
                         label: "Watch Your Sugar Levels",
-                        data: [],
+                        data: [0],
                     borderColor: "rgba(75, 192, 192, 1)",
                     backgroundColor: "rgba(75, 192, 192, 0.2)",
                     borderWidth: 3,
@@ -111,16 +129,21 @@
                 },
             });
             addDataButton.addEventListener("click", () => {
-                const newLabel = labelInput.value.trim();
+                const newDate = date.value;
                 const newValue = Number(valueInput.value);
-                if (newLabel && !isNaN(newValue)) {
-                    chart.data.labels.push(newLabel);
+                const newNotes = notesInput.value.trim();
+                if (newDate && !isNaN(newValue)) {
+                    chartData.push({ date: newDate, value: newValue, notes: newNotes });
+                    chartData.sort((a, b) => new Date(a.date) - new Date(b.date));
+                    
+                    chart.data.labels.push(newDate);
                     chart.data.datasets[0].data.push(newValue);
                     chart.update();
-                    labelInput.value = "";
+                    dateInput.value = "";
+                    notesInput.value = "";
                     valueInput.value = "";
                 } else {
-                    alert("Please enter a valid label and value.");
+                    alert("Please enter a valid date and value.");
                 }
             });
         </script>
