@@ -27,7 +27,7 @@
                 <input type="text" id="notes" placeholder="notes">
                 <button id="addData">Add Data</button>
             </aside>
-            <section class="features" id="paper">
+            <section id="paper">
                 <div id="chartContainer">
                 <canvas id="graph" width="600px" height="500px"></canvas>
                 </div>
@@ -50,6 +50,7 @@
             const date = document.getElementById("date");
 
             let chartData = [];
+            let currentUser = null;
 
             async function checkAuth() {
                 const { data: { session } } = await supabaseClient.auth.getSession();
