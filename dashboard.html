@@ -127,7 +127,7 @@
                         },
                     },
                 },
-            });
+            })
             addDataButton.addEventListener("click", () => {
                 const newDate = date.value;
                 const newValue = Number(valueInput.value);
@@ -135,7 +135,7 @@
                 if (newDate && !isNaN(newValue)) {
                     chartData.push({ date: newDate, value: newValue, notes: newNotes });
                     chartData.sort((a, b) => new Date(a.date) - new Date(b.date));
-                    
+
                     chart.data.labels.push(newDate);
                     chart.data.datasets[0].data.push(newValue);
                     chart.update();
